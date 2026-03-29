@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login</title>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- LUCIDE -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:
+radial-gradient(circle at top,#0a0118,#000000 70%);
+color:#fff;
+}
+
+/* CARD */
+.card{
+width:92%;
+max-width:400px;
+padding:26px;
+border-radius:22px;
+
+background:rgba(255,255,255,0.03);
+backdrop-filter:blur(20px);
+
+border:1px solid rgba(255,255,255,0.08);
+
+box-shadow:
+0 0 60px rgba(140,0,255,0.2);
+}
+
+/* ICON */
+.top-icon{
+text-align:center;
+margin-bottom:10px;
+}
+
+.top-icon i{
+width:30px;
+height:30px;
+color:#a855f7;
+}
+
+/* TITLE */
+.title{
+text-align:center;
+font-size:24px;
+font-weight:600;
+}
+
+.subtitle{
+text-align:center;
+font-size:13px;
+opacity:.6;
+margin:8px 0 22px;
+}
+
+/* LABEL */
+.label{
+font-size:13px;
+margin-bottom:6px;
+opacity:.8;
+}
+
+/* INPUT */
+.input-wrap{
+display:flex;
+align-items:center;
+background:#0b0516;
+border-radius:12px;
+padding:0 12px;
+margin-bottom:18px;
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.input-wrap i{
+width:18px;
+height:18px;
+opacity:.6;
+margin-right:8px;
+}
+
+.input-wrap input{
+flex:1;
+padding:14px 0;
+border:none;
+background:none;
+color:#fff;
+outline:none;
+font-size:14px;
+}
+
+/* BUTTON */
+
+.btn{
+width:100%;
+padding:15px;
+border:none;
+border-radius:14px;
+
+background:#fff;
+color:#000;
+
+font-weight:600;
+font-size:15px;
+
+box-shadow:0 0 20px #fff;
+
+cursor:pointer;
+}
+
+
+
+.btn:active{
+transform:scale(.95);
+}
+
+/* LINK */
+.link{
+text-align:center;
+margin-top:18px;
+font-size:13px;
+opacity:.75;
+}
+
+.link a{
+color:#fff;
+text-decoration:none;
+border-bottom:1px solid rgba(255,255,255,.4);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="top-icon">
+<i data-lucide="log-in"></i>
+</div>
+
+<div class="title">Welcome Back!</div>
+<div class="subtitle">
+Login with your Telegram ID to access your account.
+</div>
+
+<div class="label">Telegram ID *</div>
+
+<div class="input-wrap">
+<i data-lucide="send"></i>
+<input id="telegram" placeholder="Your registered Telegram ID">
+</div>
+
+<button class="btn" onclick="login()">
+<i data-lucide="arrow-right"></i> Login
+</button>
+
+<div class="link">
+Don’t have an account?
+<a href="register.html">Register Here</a>
+</div>
+
+</div>
+
+
+<script>
+
+lucide.createIcons();
+
+async function login(){
+
+  let tg = document.getElementById("telegram").value;
+
+  if(!tg){
+    alert("Enter Telegram ID");
+    return;
+  }
+
+  try{
+
+    let res = await fetch("/user/" + tg);
+    let data = await res.json();
+
+    if(data.error){
+      alert("User not found. Please register first.");
+      return;
+    }
+
+    /* SAVE SESSION */
+    localStorage.setItem("telegram", tg);
+
+    window.location.href = "home.html";
+
+  } catch(err){
+    alert("Server error");
+  }
+
+}
+
+</script>
+
+
+
+</body>
+</html>

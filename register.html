@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Join Mine</title>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- LUCIDE -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:radial-gradient(circle at top,#111,#000 70%);
+color:#fff;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+/* CARD */
+.card{
+width:92%;
+max-width:420px;
+padding:26px;
+border-radius:22px;
+
+background:linear-gradient(180deg,#0c0c0c,#050505);
+border:1px solid rgba(255,255,255,0.08);
+
+box-shadow:
+inset 0 0 30px rgba(255,255,255,.05),
+0 0 40px rgba(255,255,255,.08);
+}
+
+/* STAR ICON */
+.top-icon{
+text-align:center;
+margin-bottom:10px;
+}
+
+.top-icon i{
+width:28px;
+height:28px;
+stroke-width:1.6;
+color:#ffd84d;
+}
+
+/* TITLE */
+.title{
+text-align:center;
+font-size:22px;
+font-weight:600;
+}
+
+.subtitle{
+text-align:center;
+font-size:13px;
+opacity:.6;
+margin-bottom:22px;
+}
+
+/* PHOTO */
+.photo-box{
+width:90px;
+height:90px;
+border-radius:50%;
+margin:0 auto 10px;
+display:flex;
+align-items:center;
+justify-content:center;
+
+background:#111;
+border:1px solid rgba(255,255,255,.1);
+
+box-shadow:0 0 15px rgba(255,255,255,.1);
+}
+
+.photo-box i{
+width:28px;
+height:28px;
+stroke-width:1.6;
+color:#c084fc;
+}
+
+.photo-text{
+text-align:center;
+font-size:13px;
+opacity:.6;
+margin-bottom:20px;
+}
+
+/* LABEL */
+.label{
+font-size:13px;
+margin-bottom:6px;
+opacity:.8;
+}
+
+/* INPUT */
+.input{
+width:100%;
+padding:14px;
+border-radius:12px;
+border:none;
+background:#0b0b0b;
+color:#fff;
+margin-bottom:14px;
+outline:none;
+}
+
+/* INPUT WITH ICON */
+.input-wrap{
+display:flex;
+align-items:center;
+background:#0b0b0b;
+border-radius:12px;
+padding:0 12px;
+margin-bottom:14px;
+}
+
+.input-wrap i{
+width:18px;
+height:18px;
+opacity:.6;
+margin-right:8px;
+}
+
+.input-wrap input{
+flex:1;
+padding:14px 0;
+border:none;
+background:none;
+color:#fff;
+outline:none;
+}
+
+/* BUTTON */
+
+.btn{
+width:100%;
+padding:15px;
+border:none;
+border-radius:14px;
+
+background:#fff;
+color:#000;
+
+font-weight:600;
+
+box-shadow:0 0 20px #fff;
+}
+
+
+
+.btn:active{
+transform:scale(.95);
+}
+
+/* LOGIN TEXT */
+.login{
+text-align:center;
+margin-top:16px;
+font-size:13px;
+opacity:.7;
+}
+
+.login a{
+color:#fff;
+text-decoration:none;
+font-weight:500;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="top-icon">
+<i data-lucide="star"></i>
+</div>
+
+<div class="title">Join the Mine!</div>
+<div class="subtitle">Create your account to start earning.</div>
+
+<div class="photo-box">
+<i data-lucide="image-plus"></i>
+</div>
+<div class="photo-text">Upload Photo (Optional)</div>
+
+<div class="label">Full Name *</div>
+<div class="input-wrap">
+<i data-lucide="user"></i>
+<input id="name" placeholder="E.g., Priya Singh">
+</div>
+
+<div class="label">Username (Permanent) *</div>
+<div class="input-wrap">
+<i data-lucide="at-sign"></i>
+<input id="username" placeholder="E.g., priya_miner">
+</div>
+
+<div class="label">Telegram ID *</div>
+<div class="input-wrap">
+<i data-lucide="send"></i>
+<input id="telegram" placeholder="@username">
+</div>
+
+<div class="label">Referral Code (Optional)</div>
+<div class="input-wrap">
+<i data-lucide="gift"></i>
+<input id="ref" placeholder="Enter friend's code">
+</div>
+
+<button class="btn" onclick="register()">
+<i data-lucide="check-circle"></i> Start Mining
+</button>
+
+<div class="login">
+Already have an account?
+<a href="index.html">Login Here</a>
+</div>
+
+</div>
+
+
+<script>
+
+lucide.createIcons();
+
+async function register(){
+
+  let name = document.getElementById("name").value;
+  let user = document.getElementById("username").value;
+  let tg = document.getElementById("telegram").value;
+
+  if(name=="" || user=="" || tg==""){
+    alert("Fill all required fields");
+    return;
+  }
+
+  try{
+
+    let res = await fetch("/register", {
+      method: "POST",
+      headers: {
+        "Content-Type":"application/json"
+      },
+      body: JSON.stringify({
+        telegram: tg
+      })
+    });
+
+    let data = await res.json();
+
+    if(data.status === "exists"){
+      alert("User already exists. Please login.");
+      return;
+    }
+
+    /* SAVE SESSION */
+    localStorage.setItem("telegram", tg);
+
+    alert("Registration Successful 🚀");
+
+    window.location.href = "home.html";
+
+  } catch(err){
+    alert("Server error");
+  }
+
+}
+
+</script>
+
+
+</body>
+</html>
